@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Misc/">
+    <File Path="..\README.md" />
+  </Folder>
+  <Project Path="GlowNote.Broker/GlowNote.Broker.csproj" />
+  <Project Path="GlowNote.Messenger/GlowNote.Messenger.csproj" />
+</Solution>

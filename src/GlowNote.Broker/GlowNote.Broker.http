@@ -1,0 +1,72 @@
+@BaseAddress = https://localhost:5001
+
+## Alexa message Intent Request
+POST {{BaseAddress}}/api/alexa/message
+Accept: application/json
+Content-Type: application/json
+SignatureCertChainUrl: https://s3.amazonaws.com/echo.api/echo-api-cert.pem
+Signature: EXAMPLE_SIGNATURE
+
+{
+    "version": "1.0",
+    "session": {
+        "new": true,
+        "sessionId": "SessionId.123456",
+        "application": {
+            "applicationId": "amzn1.ask.skill.xxxxxxxx"
+        },
+        "user": {
+            "userId": "amzn1.ask.account.xxxxxxxx"
+        }
+    },
+    "context": {
+        "System": {
+            "application": {
+                "applicationId": "amzn1.ask.skill.xxxxxxxx"
+            },
+            "user": {
+                "userId": "amzn1.ask.account.xxxxxxxx"
+            },
+            "device": {
+                "deviceId": "amzn1.ask.device.xxxxxxxx"
+            }
+        }
+    },
+    "request": {
+        "type": "IntentRequest",
+        "requestId": "string",
+        "timestamp": "string",
+        "dialogState": "string",
+        "locale": "string",
+        "intent": {
+            "name": "string",
+            "confirmationStatus": "string",
+            "slots": {
+                "SlotName": {
+                    "name": "string",
+                    "value": "string",
+                    "confirmationStatus": "string",
+                    "slotValue": {},
+                    "resolutions": {
+                        "resolutionsPerAuthority": [
+                            {
+                                "authority": "string",
+                                "status": {
+                                    "code": "string"
+                                },
+                                "values": [
+                                    {
+                                        "value": {
+                                            "name": "string",
+                                            "id": "string"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
